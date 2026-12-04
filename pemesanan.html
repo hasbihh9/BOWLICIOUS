@@ -3,31 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-      rel="shortcut icon"
-      href="foto_produk/logo-bowlicious.png"
-      type="image/x-icon"
-    />
+    <link rel="shortcut icon" href="foto_produk/logo-bowlicious.png" type="image/x-icon" />
     <title>Pemesanan | BOWLICIOUS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .radio-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .radio-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            background: #fafafa;
+        }
+        .radio-card input { width: auto; margin: 0; accent-color: var(--color-orange); }
+        .radio-card.selected { border-color: var(--color-orange); background: #fff7f0; color: var(--color-black); }
+        .qris-box {
+            display: none;
+            background: #f9f8f6;
+            border: 2px dashed var(--color-orange);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .qris-box.active { display: block; }
+        .qris-img {
+            max-width: 220px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 0.75rem auto;
+            display: block;
+            background: #fff;
+            padding: 6px;
+        }
+        .qris-amount {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            color: var(--color-orange);
+            margin-bottom: 0.75rem;
+        }
+        .action-result-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+        .btn-receipt { background: #191919; color: #fff; text-align: center; }
+        .btn-receipt:hover { background: #333; }
+    </style>
 </head>
 <body data-page="pemesanan">
     <nav id="navbar" class="solid">
         <div class="nav-container">
             <a href="index.html" class="logo" aria-label="BOWLICIOUS Home">
-    <img src="foto_produk/logo-bowlicious.png" alt="Logo BOWLICIOUS" style="height: 40px; width: auto; vertical-align: middle; margin-right: 10px;">
-    <span>BOWLICIOUS</span>
-</a>
+                <img src="foto_produk/logo-bowlicious.png" alt="Logo BOWLICIOUS" style="height: 40px; width: auto; vertical-align: middle; margin-right: 10px;">
+                <span>BOWLICIOUS</span>
+            </a>
             <button class="menu-toggle" id="mobile-menu" aria-label="Buka menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="menu.html" class="nav-link">Menu</a></li>
                 <li><a href="pemesanan.html" class="nav-link active">Pemesanan</a></li>
+                <li><a href="lacak.php" class="nav-link">Lacak Pesanan</a></li>
                 <li><a href="testimoni.html" class="nav-link">Testimoni</a></li>
                 <li><a href="pemesanan.html" class="btn btn-primary nav-cta">Pesan Sekarang</a></li>
             </ul>
@@ -38,31 +82,36 @@
         <div class="container">
             <div class="order-grid">
                 <div class="product-showcase reveal">
-    <img src="foto_produk/3.jpeg" alt="Chicken Katsu Sambal Matah" class="product-img-large">
-    <div class="product-info">
-        <h1 class="product-name">CHICKEN KATSU SAMBAL MATAH</h1>
-        <p class="product-desc">Potongan ayam katsu renyah berpadu dengan nasi hangat pulen, disiram limpahan sambal matah khas Bali yang segar.</p>
-        <h4 class="product-price" id="product-price" data-price="14000">Rp14.000</h4>
-    </div>
-    <div class="status-box">
-        <h4>Status Pesanan</h4>
-        <p id="orderStatus">Silakan isi formulir di samping untuk memesan.</p>
-    </div>
-</div>
+                    <img src="foto_produk/3.jpeg" alt="Chicken Katsu Sambal Matah" class="product-img-large">
+                    <div class="product-info">
+                        <h1 class="product-name">CHICKEN KATSU SAMBAL MATAH</h1>
+                        <p class="product-desc">Potongan ayam katsu renyah berpadu dengan nasi hangat pulen, disiram limpahan sambal matah khas Bali yang segar.</p>
+                        <h4 class="product-price" id="product-price" data-price="14000">Rp14.000</h4>
+                    </div>
+                    <div class="status-box">
+                        <h4>Status & Pelacakan Pesanan</h4>
+                        <p id="orderStatus">Silakan isi formulir di samping untuk memesan. Setelah memesan, Anda akan mendapatkan <strong>Struk Digital</strong> dan <strong>Kode Pesanan</strong> untuk melacak status pesanan secara langsung.</p>
+                        <a href="lacak.php" style="display:inline-block; margin-top:10px; color:var(--color-orange); font-weight:600; text-decoration:underline;">
+                            <i class="fas fa-search-location"></i> Sudah memesan? Lacak status pesanan di sini &rarr;
+                        </a>
+                    </div>
+                </div>
 
                 <div class="preorder-form-container reveal delay-1">
-                    <h2>Form Pre-Order</h2>
-                    <form id="orderForm" novalidate>
+                    <h2>Form Pemesanan</h2>
+                    <form id="orderForm" enctype="multipart/form-data" novalidate>
                         <div class="form-group">
                             <label for="orderName">Nama Lengkap *</label>
                             <input type="text" id="orderName" required placeholder="Masukkan nama Anda">
                             <span class="error-msg" data-for="orderName"></span>
                         </div>
+
                         <div class="form-group">
                             <label for="orderWA">Nomor WhatsApp *</label>
-                            <input type="tel" id="orderWA" required placeholder="08xxxxxxxxxx" inputmode="tel">
+                            <input type="tel" id="orderWA" required placeholder="08xxxxxxxxxx" inputmode="numeric" maxlength="15">
                             <span class="error-msg" data-for="orderWA"></span>
                         </div>
+
                         <div class="form-group">
                             <label for="orderQty">Jumlah Pesanan *</label>
                             <div class="qty-control">
@@ -71,27 +120,81 @@
                                 <button type="button" class="qty-btn" id="btn-plus" aria-label="Tambah"><i class="fas fa-plus"></i></button>
                             </div>
                         </div>
+
                         <div class="form-group">
-                            <label for="orderDate">Tanggal Pengambilan *</label>
+                            <label>Metode Pengiriman *</label>
+                            <div class="radio-cards" id="deliveryCards">
+                                <label class="radio-card selected">
+                                    <input type="radio" name="delivery_method" value="pickup" checked>
+                                    <span><i class="fas fa-store"></i> Ambil di Tempat</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="delivery_method" value="delivery">
+                                    <span><i class="fas fa-motorcycle"></i> Diantar Kurir</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="addressGroup" style="display: none;">
+                            <label for="orderAddress">Alamat Lengkap Pengantaran *</label>
+                            <textarea id="orderAddress" rows="2" placeholder="Masukkan alamat lengkap / patokan lokasi pengantaran..."></textarea>
+                            <span class="error-msg" data-for="orderAddress"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderDate">Tanggal Pengambilan / Pengantaran *</label>
                             <input type="date" id="orderDate" required>
                             <span class="error-msg" data-for="orderDate"></span>
                         </div>
+
+                        <div class="form-group">
+                            <label>Metode Pembayaran *</label>
+                            <div class="radio-cards" id="paymentCards">
+                                <label class="radio-card selected">
+                                    <input type="radio" name="payment_method" value="cod" checked>
+                                    <span><i class="fas fa-money-bill-wave"></i> Tunai / COD (PO)</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment_method" value="qris">
+                                    <span><i class="fas fa-qrcode"></i> QRIS Digital</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Kotak Pembayaran QRIS -->
+                        <div class="qris-box" id="qrisBox">
+                            <strong style="font-size: 0.95rem;"><i class="fas fa-qrcode"></i> SCAN QRIS BOWLICIOUS</strong>
+                            <img src="foto_produk/qris.jpeg" alt="QRIS BOWLICIOUS" class="qris-img">
+                            <div class="qris-amount">Nominal Bayar: <span id="qrisTotal">Rp14.000</span></div>
+                            <div class="form-group" style="text-align: left; margin-bottom: 0;">
+                                <label for="paymentProof">Upload Bukti Pembayaran (JPG/PNG) *</label>
+                                <input type="file" id="paymentProof" accept="image/jpeg,image/png,image/webp" style="background: #fff; padding: 0.5rem;">
+                                <span class="error-msg" data-for="paymentProof"></span>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label for="orderNotes">Catatan Tambahan (Opsional)</label>
-                            <textarea id="orderNotes" rows="3" placeholder="Contoh: Pedas dipisah..."></textarea>
+                            <textarea id="orderNotes" rows="2" placeholder="Contoh: Pedas dipisah..."></textarea>
                         </div>
+
                         <div class="summary-box">
                             <h4>Ringkasan Pesanan</h4>
                             <div class="summary-row"><span>Produk</span><span>Signature Bowl</span></div>
                             <div class="summary-row"><span>Jumlah</span><span id="sumQty">1</span></div>
-                            <div class="summary-row"><span>Pengambilan</span><span id="sumDate">-</span></div>
+                            <div class="summary-row"><span>Pengiriman</span><span id="sumDelivery">Ambil di Tempat</span></div>
+                            <div class="summary-row"><span>Pembayaran</span><span id="sumPayment">Tunai / COD (PO)</span></div>
+                            <div class="summary-row"><span>Tanggal</span><span id="sumDate">-</span></div>
                         </div>
+
                         <div class="order-summary">
                             <span>Total Harga:</span>
                             <span class="total-price" id="totalPrice">Rp14.000</span>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full">KONFIRMASI PRE-ORDER</button>
+
+                        <button type="submit" class="btn btn-primary btn-full">KONFIRMASI PESANAN</button>
                         <div id="orderFeedback" class="feedback-msg" role="status"></div>
+                        <div id="orderResultActions" class="action-result-btns"></div>
                     </form>
                 </div>
             </div>
@@ -111,14 +214,15 @@
                     <li><a href="about.html">About</a></li>
                     <li><a href="menu.html">Menu</a></li>
                     <li><a href="pemesanan.html">Pemesanan</a></li>
+                    <li><a href="lacak.php">Lacak Pesanan</a></li>
                     <li><a href="testimoni.html">Testimoni</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Kontak Bisnis</h4>
                 <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tol Jagorawi No.1, Ciawi, Kecamatan Ciawi, Kabupaten Bogor, Jawa Barat 16720</p>
-          <p><i class="fab fa-whatsapp"></i> +6285782419964</p>
-          <p><i class="fab fa-instagram"></i> @bow.licius</p>
+                <p><i class="fab fa-whatsapp"></i> +6285782419964</p>
+                <p><i class="fab fa-instagram"></i> @bow.licius</p>
             </div>
         </div>
         <div class="footer-bottom">
